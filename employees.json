@@ -1,0 +1,16 @@
+[
+  {
+    "employeeId": "noguchi_tomoya",
+    "employeeName": "Shimitomo Pix",
+    "companyName": "テスト株式会社",
+    "slackChannelId": "C0A1SFVU9DG",
+    "slackUserId": "U0A2LJPGEC8"
+  },
+  {
+    "employeeId": "kato_daisuke",
+    "employeeName": "Shimitomo Eup",
+    "companyName": "テスト株式会社",
+    "slackChannelId": "C0A2LR295PA",
+    "slackUserId": "U0A1Q87SMTQ"
+  }
+]

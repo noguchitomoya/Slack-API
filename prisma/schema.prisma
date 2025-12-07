@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Broadcast {
+  id           Int                @id @default(autoincrement())
+  title        String
+  templateBody String
+  createdAt    DateTime           @default(now())
+  messages     BroadcastMessage[]
+}
+
+model BroadcastMessage {
+  id               Int       @id @default(autoincrement())
+  broadcastId      Int
+  employeeId       String
+  employeeName     String
+  companyName      String
+  slackChannelId   String
+  slackUserId      String
+  finalMessageBody String
+  success          Boolean
+  errorMessage     String?
+  slackMessageTs   String?
+  broadcast        Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
+}
+
+model ScheduledBroadcast {
+  id           Int                         @id @default(autoincrement())
+  title        String
+  templateBody String
+  scheduledAt  DateTime
+  createdAt    DateTime                    @default(now())
+  updatedAt    DateTime                    @updatedAt
+  messages     ScheduledBroadcastMessage[]
+}
+
+model ScheduledBroadcastMessage {
+  id                      Int                @id @default(autoincrement())
+  scheduledBroadcastId    Int
+  employeeId              String
+  employeeName            String
+  companyName             String
+  slackChannelId          String
+  slackUserId             String
+  finalMessageBody        String
+  slackScheduledMessageId String?
+  slackMessageTs          String?
+  scheduledBroadcast      ScheduledBroadcast @relation(fields: [scheduledBroadcastId], references: [id], onDelete: Cascade)
+}
